@@ -47,3 +47,20 @@ A2: individual | 13.3% |
 A3: group work | 13.3% |
 midterm | 25% | feb 10 5pm PGCLL
 exam | 35% |
+
+## midterm
+
+- Three or four multi-choice questions
+- Select every true statement for maximum points
+- Probably something from the flipped classroom contents (we had two of those, find them under "Content" here, on A2L)
+- Question(s) about test doubles (define this, contrast with that, etc)
+- Question(s) about lifecycle models in relation to the role of testing
+    - e.g., why is testing hard to do in the waterfall model?
+    - e.g., what does TDD achieve by turning around the usual code->test process?
+- Equivalence partitioning
+    - Definition, intuition, benefits, etc
+    - Calculate it for an example method
+    - Prove that a specific equivalence relation is not sound. Explain the consequences.
+- Coverage subsumption, calculate MC/DC, branch coverage, condition coverage, etc
+    - Definitions, calculations, explanations, arguments
+- Reviews in software engineering (Module 4, coming this Thursday)

@@ -64,7 +64,7 @@
     - positive skew - mean above median above mode
     - negative skew - mode above median above mean 
 
-### how to view data
+### visual analysis
 
 - **data visualization**:
     - provides insight into information space through mapping
@@ -119,3 +119,103 @@ Bars cannot be reordered | Bars can be reordered
     - diagonals are perfectly linear since they are the attributes paired with themselves
 - **landscapes**
 - **parallel coordinates**
+
+### numerical analysis
+
+- **data matrix**
+- **proximity**
+    - **similarity**
+    - **dissimilarity**
+        - **dissimilarity matrix**
+    - for binary attributes
+        - contingency table 
+        - distance
+        - jaccard coefficient
+    - for ordinal variables
+- **distance metric**
+    - satisfies three axioms
+        - symmetry
+        - self similarity
+        - triangle inequality
+- vector **cosine similarity**
+- **kullback-leibler (KL)** divergence
+
+
+#### standardizing numeric data
+
+- **z-score**
+
+### preprocessing
+
+raw data is usually not useful due to reasons like
+
+- Missing data
+- Noisy data
+- Scattered data
+- Inconsistent data
+- Redundant data
+- Curse of dimensionality
+
+
+#### Data cleaning
+
+Handle missing data,
+smooth noisy data,
+identify or remove
+outliers, and resolve
+inconsistencies.
+
+#### Data integration
+
+Integration of multiple
+databases, data cubes,
+and files.
+
+#### Data reduction 
+
+Dimensionality reduction,
+numerosity reduction,
+data compression, etc.
+
+#### Data transformation 
+
+Attribute construction,
+etc.
+
+## finding useful patterns
+
+### transaction data
+
+(transaction-id, item1, item2...)
+
+#### frequent patterns
+
+items that are commonly transacted together
+
+- **anti-monotonic property** 
+    - any subset of a frequent itemset must also be frequent
+    - any superset of an infrequent itemset must also be infrequent
+        - use to reduce number of itemsets to test
+
+- **apriori-based mining**
+    - generate length $k+1$ candidate itemsets from length k frequent itemsets, and test the candidates against the transaction database
+        - generate with self joining (internal combinations), then pruning (removing candidates with subsets not in the previous set)
+    - drop the least frequent candidates
+    - counting matches: hash-tree
+
+- **association rules**
+    - a rule of a item subset implying another
+    - number of supporting occurrences
+    - confidence percentage (sup(left and right) / sup(left))
+
+- avoiding candidate generation
+    - itemsets form a lattice, reduced into a tree
+    - a border can be drawn, subsets above are frequent
+
+- projected database - reduces checks for if XY is frequent
+    - $Sup(Milk)=3 \in TDB|_{bread}$ equivalently means $Sup(Bread, Milk)=3 \in TDB$
+
+- **FP-tree** - database compression
+- partitioning frequent patterns
+
+- recursive mining

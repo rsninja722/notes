@@ -10,6 +10,8 @@ important question: what is the ideal level of testing, considering the tradeoff
 
 ### what is software testing
 
+- Testing consists of evaluating software in order to derive an estimate of whether or not it meets some criteria
+
 - "program testing can be used to show the presence of bugs, but never to show their absence" - Dijkstra
 
 - testing is an estimate of whether your system meets some property
@@ -31,3 +33,71 @@ important question: what is the ideal level of testing, considering the tradeoff
     - small forces produced a file in imperial units used by another team that works in metric
     - lander had leg sensors that sent spurious signals and control software shut down thrusters too early
 
+### testing types
+
+- **dynamic** - executing code
+- **static** - testing without executing
+
+- **functional testing** - checks whether the program provides some specific functionality
+- **non-functional testing** - assesses the program for something other than the functionality provided
+
+- **acceptance testing** - evaluating a software system to ensure it meets the specified business requirements and user needs before it is released
+    - designed by domain experts
+    - often performed by potential users
+
+- **smoke testing** - tests to check basic functionality, ensure major features work as expected
+
+- **regression testing** - re-running previous tests to ensure software still performs as expected
+
+### visibility
+
+- **black-box testing** - testing without any knowledge of software implementation
+- **grey-box testing** - testing that exploits knowledge of the system to design tests
+- **white-box testing** - testing that systematically exploits knowledge of the system to design tests
+
+### consequences
+
+`... fault ---activation--> error ---propagation--> failure ---causation--> fault ...`
+
+- **fault** - stable property of program, can cause an error
+- **error** - bad state of a running program, can lead to a failure
+- **failure** - software does something *observably* bad
+
+### what to test
+
+- **unit testing** - testing smallest meaningful part (unit) of code
+    - precise, can be created by the programmer of the underlying code
+- **system testing** - testing the system as a whole
+    - can find faults with respects to design intent
+    - can test functional and non-functional requirements
+    - helps understand non-explicit requirements
+    - can be done by a specialist team
+    - imprecise
+- **integration testing** - different parts of the application are tested as a combined entity
+    - approaches: big bang (everything together), top-down (test from entry points, integrated progressively) bottom-up (progressively integrated and tested from the most elementary parts)
+    - can test interactions unit tests can't
+    - easier to control and track than a system test
+    - knowledge of components and intent can help
+
+## testing techniques and lifecycle models
+
+### testing techniques
+
+- **Exploratory Testing** - Simultaneous learning, test design, and test execution
+- **Specification-based Testing** - Testing software against all the explicit claims made about it in the specification
+- **Model-based Testing** - Using models of expected behavior to produce test-case specifications that can reveal discrepancies between actual program behavior and the model
+
+- **Fuzz Testing** - Testing by feeding in random inputs until the program crashes or violates assertions
+- **Partition Testing** - Testing by partitioning the input domain (based on their significance for the program) and selecting input values from those partitions
+- **Boundary Testing** - Testing by choosing inputs that are on semantically significant boundaries
+
+- **Coverage-based testing** - Testing until some measure of coverage reaches a pre-agreed target
+    - **Statement coverage** - White box testing technique that ensures that all the statements of the source code are executed at least once
+    - **Branch coverage** (decision coverage) - White box testing technique that ensures each branch (equivalently, each decision) is executed at least once during testing
+    - **Condition coverage** - (predicate coverage) - White box testing technique that ensures each condition is executed to both True and False evaluations
+        - **Combinatorial Coverage** - A test suite achieves combinatorial coverage if it results in all the conditions in each branching instruction being tried in all combinations of truth values
+    - **Path coverage** - White box testing technique that ensures each linearly independent path in the control graph is executed
+
+- **Fault Injection** - Testing by deliberately introducing faults into the software
+
+### formal treatment of equivalence partitioning
