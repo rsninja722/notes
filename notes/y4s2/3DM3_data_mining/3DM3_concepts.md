@@ -219,3 +219,13 @@ items that are commonly transacted together
 - partitioning frequent patterns
 
 - recursive mining
+
+### constraint based pattern mining
+
+- when there is more than one constraint on the patterns we are trying to find
+
+## clustering analysis
+
+### bi-clustering and pattern-based clustering
+
+grouping attributes and data objects simultaneously into bi-clusters

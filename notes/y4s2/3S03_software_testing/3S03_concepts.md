@@ -98,6 +98,24 @@ important question: what is the ideal level of testing, considering the tradeoff
         - **Combinatorial Coverage** - A test suite achieves combinatorial coverage if it results in all the conditions in each branching instruction being tried in all combinations of truth values
     - **Path coverage** - White box testing technique that ensures each linearly independent path in the control graph is executed
 
+- **MC/DC** (modified condition/decision coverage)
+    - 100% branch and condition coverage
+    - each entry/exit is exercised
+    - each condition affects behavior independently
+
 - **Fault Injection** - Testing by deliberately introducing faults into the software
 
 ### formal treatment of equivalence partitioning
+
+## reviews and evaluating testing methods
+
+## static analysis
+
+### code quality analysis
+
+- **code quality analysis** - automated checking of source code for patterns that are often indicators of errors
+    - compiler warnings - valid/deprecated code that is often a mistake, warning issued on compilation
+        - compilers don't implement every warning to stay efficient
+    - linters - static analyzer that checks code
+        - can produce lots of output, sometimes warning about something intended, leads to human issues of ignoring warnings
+        
